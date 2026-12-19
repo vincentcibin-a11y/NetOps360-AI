@@ -1,27 +1,48 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const Device = require("../models/Device");
 
 const router = express.Router();
 
-const requireObjectBody = (req, res, next) => {
+const allowedFields = ["deviceName", "deviceType", "ipAddress", "location", "status"];
+
+const validateDevicePayload = (req, res, next) => {
   if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
-    return res.status(400).json({ message: "Request body must be an object" });
+    return res.status(400).json({ message: "Request body must be a JSON object" });
+  }
+
+  const unknownFields = Object.keys(req.body).filter(
+    (field) => !allowedFields.includes(field)
+  );
+
+  if (unknownFields.length) {
+    return res.status(400).json({
+      message: "Unsupported field(s) in request",
+      fields: unknownFields
+    });
   }
 
   next();
 };
 
+const validateId = (req, res, next) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({ message: "Invalid device ID" });
+  }
+  next();
+};
+
 router.get("/", async (req, res) => {
-  const devices = await Device.find().sort({ createdAt: -1 });
+  const devices = await Device.find().sort({ createdAt: -1 }).lean();
   res.json(devices);
 });
 
-router.post("/", requireObjectBody, async (req, res) => {
+router.post("/", validateDevicePayload, async (req, res) => {
   const device = await Device.create(req.body);
   res.status(201).json(device);
 });
 
-router.get("/:id", async (req, res) => {
+router.get("/:id", validateId, async (req, res) => {
   const device = await Device.findById(req.params.id);
 
   if (!device) {
@@ -31,10 +52,11 @@ router.get("/:id", async (req, res) => {
   res.json(device);
 });
 
-router.put("/:id", requireObjectBody, async (req, res) => {
+router.put("/:id", validateId, validateDevicePayload, async (req, res) => {
   const device = await Device.findByIdAndUpdate(req.params.id, req.body, {
     new: true,
-    runValidators: true
+    runValidators: true,
+    returnDocument: "after"
   });
 
   if (!device) {
@@ -44,14 +66,14 @@ router.put("/:id", requireObjectBody, async (req, res) => {
   res.json(device);
 });
 
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", validateId, async (req, res) => {
   const device = await Device.findByIdAndDelete(req.params.id);
 
   if (!device) {
     return res.status(404).json({ message: "Device not found" });
   }
 
-  res.status(200).json({ message: "Device deleted successfully" });
+  res.json({ message: "Device deleted successfully", id: device._id });
 });
 
 module.exports = router;
