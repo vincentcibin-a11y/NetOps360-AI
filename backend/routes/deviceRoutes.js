@@ -53,10 +53,19 @@ router.get("/:id", validateId, async (req, res) => {
 });
 
 router.put("/:id", validateId, validateDevicePayload, async (req, res) => {
-  const device = await Device.findByIdAndUpdate(req.params.id, req.body, {
+  const updates = Object.fromEntries(
+    Object.entries(req.body).filter(([field]) => field !== "_id")
+  );
+
+  if (Object.keys(updates).length === 0) {
+    return res.status(400).json({ message: "Provide at least one supported field to update" });
+  }
+
+  const device = await Device.findByIdAndUpdate(req.params.id, updates, {
     new: true,
     runValidators: true,
-    returnDocument: "after"
+    returnDocument: "after",
+    strict: "throw"
   });
 
   if (!device) {
