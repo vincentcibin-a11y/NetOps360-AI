@@ -118,12 +118,17 @@ cd backend
 npm install
 ```
 
-Create a local `.env` file in the `backend` directory. Use the committed `.env.example` as a reference:
+Copy the backend example file to a local `.env` file in the `backend` directory:
 
-```env
-PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/netops360
+```bash
+# Windows PowerShell
+Copy-Item .env.example .env
+
+# macOS / Linux
+cp .env.example .env
 ```
+
+Open `backend/.env` and confirm the values for your local MongoDB installation. The variable name used by the backend is `MONGODB_URI`.
 
 Start the backend in development mode:
 
@@ -151,7 +156,7 @@ Keep real credentials, tokens and private connection strings in local environmen
 
 ## API overview
 
-The initial backend is being developed around the device resource:
+The backend includes a device resource with the following route definitions:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -161,14 +166,14 @@ The initial backend is being developed around the device resource:
 | PUT | `/api/devices/:id` | Update a device |
 | DELETE | `/api/devices/:id` | Delete a device |
 
-These routes should be treated as available only after they are implemented and verified in the current backend. Validate requests and use only test devices and addresses in the lab.
+The route handlers are present in the repository. Verify database connectivity and exercise each endpoint locally before relying on them in a demonstration. The API accepts only the documented device fields; use synthetic inventory and addresses in the lab.
 
 ## Development roadmap
 
 - [x] Repository and initial application folders
 - [x] Initial Scrum Book and Sprint 1 backlog
-- [ ] Complete and verify MongoDB device persistence
-- [ ] Complete device management API tests
+- [ ] Verify MongoDB device persistence locally
+- [ ] Complete repeatable device management API tests
 - [ ] Build and integrate the React device dashboard
 - [ ] Add device editing, search and filtering
 - [ ] Build simulated network monitoring
