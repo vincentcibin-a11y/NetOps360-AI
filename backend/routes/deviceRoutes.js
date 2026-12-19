@@ -1,4 +1,3 @@
-
 const express = require("express");
 const Device = require("../models/Device");
 
@@ -52,7 +51,7 @@ router.delete("/:id", async (req, res) => {
     return res.status(404).json({ message: "Device not found" });
   }
 
-  res.json({ message: "Device deleted successfully" });
+  res.status(200).json({ message: "Device deleted successfully" });
 });
 
 module.exports = router;

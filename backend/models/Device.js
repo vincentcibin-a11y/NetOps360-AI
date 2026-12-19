@@ -19,7 +19,17 @@ const deviceSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
-      trim: true
+      trim: true,
+      validate: {
+        validator: (value) => {
+          const parts = value.split(".");
+          return (
+            parts.length === 4 &&
+            parts.every((part) => /^\d{1,3}$/.test(part) && Number(part) <= 255)
+          );
+        },
+        message: "ipAddress must be a valid IPv4 address"
+      }
     },
 
     location: {
