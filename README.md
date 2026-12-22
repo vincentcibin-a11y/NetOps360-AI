@@ -156,17 +156,33 @@ Keep real credentials, tokens and private connection strings in local environmen
 
 ## API overview
 
-The backend includes a device resource with the following route definitions:
+All endpoints use the base URL `http://localhost:5000/api` during local development.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/devices` | List device records |
-| POST | `/api/devices` | Create a device record |
-| GET | `/api/devices/:id` | Retrieve one device |
-| PUT | `/api/devices/:id` | Update a device |
-| DELETE | `/api/devices/:id` | Delete a device |
+| GET | `/devices` | List registered devices |
+| POST | `/devices` | Register a device |
+| GET | `/devices/:id` | Retrieve one device |
+| PUT | `/devices/:id` | Update device name, type, IPv4 address or location |
+| DELETE | `/devices/:id` | Delete a device |
+| POST | `/devices/:id/monitor` | Run one bounded ICMP check against a registered device |
 
-The monitoring endpoint checks only an IP address already stored in the device inventory. It invokes the Python script with a fixed path and argument list (not a shell command). Status is updated from the monitoring result; normal create/update requests cannot set it manually. Verify database connectivity and exercise each endpoint locally before relying on them in a demonstration.
+### Register a test device
+
+```json
+{
+  "deviceName": "Local Test Host",
+  "deviceType": "Server",
+  "ipAddress": "127.0.0.1",
+  "location": "Development Machine"
+}
+```
+
+The normal create/update endpoints do not accept a status value. Status is maintained by monitoring results and begins as `Unknown`.
+
+The monitor endpoint uses the device ID, retrieves its IP address from MongoDB, and invokes the fixed Python monitoring script with an argument list (not through a shell). Its response contains `ipAddress`, `status` (`Online`, `Offline` or `Unknown`) and `responseTime` when available. An ICMP timeout means no ping reply was received; it does not prove that the device is powered off.
+
+Verify database connectivity and test all routes locally before a demonstration. Use only loopback, simulated devices or systems for which you have explicit permission.
 
 ## Development roadmap
 
