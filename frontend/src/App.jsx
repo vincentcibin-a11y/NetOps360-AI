@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import DeviceForm from "./components/DeviceForm";
 import DeviceList from "./components/DeviceList";
-import SearchBar from "./components/SearchBar";
 import { createDevice, deleteDevice, getDevices, updateDevice } from "./services/api";
 import "./App.css";
 
 function App() {
   const [devices, setDevices] = useState([]);
-  const [query, setQuery] = useState("");
+  const [search, setSearch] = useState("");
+  const [filterType, setFilterType] = useState("All");
+  const [filterStatus, setFilterStatus] = useState("All");
   const [selectedDevice, setSelectedDevice] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -65,12 +66,20 @@ function App() {
     }
   };
 
-  const normalizedQuery = query.trim().toLowerCase();
-  const filteredDevices = devices.filter((device) =>
-    [device.deviceName, device.deviceType, device.ipAddress, device.location, device.status]
-      .filter(Boolean)
-      .some((value) => value.toLowerCase().includes(normalizedQuery))
-  );
+  const normalizedSearch = search.trim().toLowerCase();
+  const filteredDevices = devices.filter((device) => {
+    const matchesSearch =
+      !normalizedSearch ||
+      [device.deviceName, device.ipAddress, device.location]
+        .filter(Boolean)
+        .some((value) => value.toLowerCase().includes(normalizedSearch));
+    const matchesType =
+      filterType === "All" || device.deviceType === filterType;
+    const matchesStatus =
+      filterStatus === "All" || (device.status || "Unknown") === filterStatus;
+
+    return matchesSearch && matchesType && matchesStatus;
+  });
 
   return (
     <main className="app-container">
@@ -116,7 +125,34 @@ function App() {
           />
         )}
 
-        <SearchBar value={query} onChange={setQuery} />
+        <div className="filter-bar">
+          <input
+            type="text"
+            placeholder="Search name, IP or location..."
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          <select
+            value={filterType}
+            onChange={(event) => setFilterType(event.target.value)}
+          >
+            <option value="All">All device types</option>
+            <option value="Router">Router</option>
+            <option value="Switch">Switch</option>
+            <option value="Server">Server</option>
+            <option value="Access Point">Access Point</option>
+            <option value="Firewall">Firewall</option>
+          </select>
+          <select
+            value={filterStatus}
+            onChange={(event) => setFilterStatus(event.target.value)}
+          >
+            <option value="All">All statuses</option>
+            <option value="Online">Online</option>
+            <option value="Offline">Offline</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+        </div>
         <DeviceList
           devices={filteredDevices}
           loading={loading}
