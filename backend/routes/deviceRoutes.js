@@ -1,3 +1,8 @@
+const { execFile } = require("child_process");
+const { promisify } = require("util");
+const path = require("path");
+
+const execFileAsync = promisify(execFile);
 const express = require("express");
 const mongoose = require("mongoose");
 const Device = require("../models/Device");
@@ -50,6 +55,46 @@ router.get("/:id", validateId, async (req, res) => {
   }
 
   res.json(device);
+});
+
+router.post("/:id/monitor", validateId, async (req, res) => {
+  const device = await Device.findById(req.params.id);
+
+  if (!device) {
+    return res.status(404).json({ message: "Device not found" });
+  }
+
+  const scriptPath = path.resolve(__dirname, "../../monitoring/monitor.py");
+  const python = process.platform === "win32" ? "python" : "python3";
+
+  try {
+    const { stdout } = await execFileAsync(
+      python,
+      [scriptPath, device.ipAddress],
+      { timeout: 5000, windowsHide: true }
+    );
+
+    let result;
+    try {
+      result = JSON.parse(stdout);
+    } catch {
+      return res.status(502).json({
+        message: "Monitoring script returned invalid output"
+      });
+    }
+
+    if (result.status === "Online" || result.status === "Offline") {
+      device.status = result.status;
+      await device.save();
+    }
+
+    res.json(result);
+  } catch (error) {
+    res.status(502).json({
+      message: "Unable to run the device monitor",
+      error: error.stderr || error.message
+    });
+  }
 });
 
 router.put("/:id", validateId, validateDevicePayload, async (req, res) => {
