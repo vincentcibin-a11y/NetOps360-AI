@@ -1,76 +1,39 @@
-
-import platform
-import subprocess
-import time
 import ipaddress
 import json
+import platform
+import subprocess
 import sys
+import time
 
 
-def check_device(ip_address):
+def check_device(ip_address: str) -> dict:
     try:
-        ipaddress.ip_address(ip_address)
+        ipaddress.IPv4Address(ip_address)
+    except ipaddress.AddressValueError:
+        return {"ipAddress": ip_address, "status": "Unknown", "responseTime": None, "error": "A valid IPv4 address is required"}
 
-        system = platform.system().lower()
+    if platform.system().lower() == "windows":
+        command = ["ping", "-n", "1", "-w", "1500", ip_address]
+    else:
+        command = ["ping", "-c", "1", "-W", "2", ip_address]
 
-        if system == "windows":
-            command = ["ping", "-n", "1", "-w", "1000", ip_address]
-        else:
-            command = ["ping", "-c", "1", "-W", "1", ip_address]
-
-        start_time = time.perf_counter()
-
-        result = subprocess.run(
-            command,
-            capture_output=True,
-            text=True,
-            timeout=3
-        )
-
-        response_time = round(
-            (time.perf_counter() - start_time) * 1000, 2
-        )
-
+    started = time.perf_counter()
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=4, check=False)
+        elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
         if result.returncode == 0:
-            return {
-                "ipAddress": ip_address,
-                "status": "Online",
-                "responseTime": response_time
-            }
-
-        return {
-            "ipAddress": ip_address,
-            "status": "Offline",
-            "responseTime": None
-        }
-
-    except ValueError:
-        return {
-            "ipAddress": ip_address,
-            "status": "Unknown",
-            "error": "Invalid IP address"
-        }
-
+            return {"ipAddress": ip_address, "status": "Online", "responseTime": elapsed_ms}
+        return {"ipAddress": ip_address, "status": "Offline", "responseTime": None}
     except subprocess.TimeoutExpired:
-        return {
-            "ipAddress": ip_address,
-            "status": "Offline",
-            "responseTime": None
-        }
-
-    except Exception as error:
-        return {
-            "ipAddress": ip_address,
-            "status": "Unknown",
-            "error": str(error)
-        }
+        return {"ipAddress": ip_address, "status": "Offline", "responseTime": None}
+    except FileNotFoundError:
+        return {"ipAddress": ip_address, "status": "Unknown", "responseTime": None, "error": "The system ping utility was not found"}
+    except OSError:
+        return {"ipAddress": ip_address, "status": "Unknown", "responseTime": None, "error": "The monitoring process could not be started"}
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print(json.dumps({
-            "error": "Usage: python monitor.py <IP_ADDRESS>"
-        }))
-        sys.exit(1)
-
+        print(json.dumps({"ipAddress": None, "status": "Unknown", "responseTime": None, "error": "Usage: python monitor.py <IPv4_ADDRESS>"}))
+        sys.exit(2)
     print(json.dumps(check_device(sys.argv[1])))
