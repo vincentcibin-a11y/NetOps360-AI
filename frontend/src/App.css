@@ -437,3 +437,17 @@
     overflow-x: auto;
   }
 }
+
+.notice-banner {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid #bfe6ce;
+  border-radius: 8px;
+  color: #176b3a;
+  background: #f2fbf5;
+}
+
+.icon-button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
