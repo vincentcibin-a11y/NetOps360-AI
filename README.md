@@ -174,8 +174,8 @@ The route handlers are present in the repository. Verify database connectivity a
 - [x] Initial Scrum Book and Sprint 1 backlog
 - [ ] Verify MongoDB device persistence locally
 - [ ] Complete repeatable device management API tests
-- [ ] Build and integrate the React device dashboard
-- [ ] Add device editing, search and filtering
+- [x] Build and integrate the React device dashboard
+- [x] Add device editing, search and filtering
 - [ ] Build simulated network monitoring
 - [ ] Add incident management and audit trail
 - [ ] Prototype AI agent orchestration and explainable reports
