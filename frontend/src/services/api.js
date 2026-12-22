@@ -6,22 +6,8 @@ const api = axios.create({
   headers: { "Content-Type": "application/json" }
 });
 
-export const getDevices = async () => {
-  const response = await api.get("/devices");
-  return response.data;
-};
-
-export const createDevice = async (device) => {
-  const response = await api.post("/devices", device);
-  return response.data;
-};
-
-export const updateDevice = async (id, device) => {
-  const response = await api.put(`/devices/${id}`, device);
-  return response.data;
-};
-
-export const deleteDevice = async (id) => {
-  const response = await api.delete(`/devices/${id}`);
-  return response.data;
-};
+export const getDevices = async () => (await api.get("/devices")).data;
+export const createDevice = async (device) => (await api.post("/devices", device)).data;
+export const updateDevice = async (id, device) => (await api.put(`/devices/${id}`, device)).data;
+export const deleteDevice = async (id) => (await api.delete(`/devices/${id}`)).data;
+export const monitorDevice = async (id) => (await api.post(`/devices/${id}/monitor`)).data;
