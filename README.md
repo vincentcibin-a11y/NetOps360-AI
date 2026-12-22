@@ -6,7 +6,7 @@ NetOps360 AI is an academic MCA main-project prototype for centralised campus ne
 
 > **Project status:** Active development · Prototype  
 > **Primary users:** Campus / university network administrators  
-> **Current focus:** Device inventory foundation and API integration
+> **Current focus:** Device inventory, basic reachability checks and API integration
 
 ## Contents
 
@@ -87,7 +87,7 @@ The final stack may be refined as implementation and hardware constraints are va
 NetOps360-AI/
 ├── frontend/       # React user interface
 ├── backend/        # Express API and MongoDB models
-├── monitoring/     # Planned network monitoring utilities
+├── monitoring/     # Python ICMP reachability check
 ├── ai-agents/      # Planned agent workflows
 ├── docs/           # Scrum Book and project documentation
 └── README.md
@@ -166,7 +166,7 @@ The backend includes a device resource with the following route definitions:
 | PUT | `/api/devices/:id` | Update a device |
 | DELETE | `/api/devices/:id` | Delete a device |
 
-The route handlers are present in the repository. Verify database connectivity and exercise each endpoint locally before relying on them in a demonstration. The API accepts only the documented device fields; use synthetic inventory and addresses in the lab.
+The monitoring endpoint checks only an IP address already stored in the device inventory. It invokes the Python script with a fixed path and argument list (not a shell command). Status is updated from the monitoring result; normal create/update requests cannot set it manually. Verify database connectivity and exercise each endpoint locally before relying on them in a demonstration.
 
 ## Development roadmap
 
@@ -176,7 +176,8 @@ The route handlers are present in the repository. Verify database connectivity a
 - [ ] Complete repeatable device management API tests
 - [x] Build and integrate the React device dashboard
 - [x] Add device editing, search and filtering
-- [ ] Build simulated network monitoring
+- [x] Add a single-target ICMP reachability check for registered devices (local verification pending)
+- [ ] Add monitoring history and scheduled checks
 - [ ] Add incident management and audit trail
 - [ ] Prototype AI agent orchestration and explainable reports
 - [ ] Run functional, integration and safety tests
