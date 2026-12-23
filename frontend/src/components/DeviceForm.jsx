@@ -1,18 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const emptyDevice = { deviceName: "", deviceType: "Router", ipAddress: "", location: "" };
 
 function DeviceForm({ selectedDevice, onSubmit, onCancel, saving }) {
-  const [form, setForm] = useState(emptyDevice);
-
-  useEffect(() => {
-    setForm(selectedDevice ? {
-      deviceName: selectedDevice.deviceName || "",
-      deviceType: selectedDevice.deviceType || "Router",
-      ipAddress: selectedDevice.ipAddress || "",
-      location: selectedDevice.location || ""
-    } : emptyDevice);
-  }, [selectedDevice]);
+  const [form, setForm] = useState(selectedDevice ? {
+    deviceName: selectedDevice.deviceName || "",
+    deviceType: selectedDevice.deviceType || "Router",
+    ipAddress: selectedDevice.ipAddress || "",
+    location: selectedDevice.location || ""
+  } : emptyDevice);
 
   const handleChange = (event) => {
     const { name, value } = event.target;

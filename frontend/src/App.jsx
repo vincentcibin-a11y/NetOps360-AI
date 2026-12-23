@@ -24,7 +24,27 @@ function App() {
     finally { setLoading(false); }
   };
 
-  useEffect(() => { loadDevices(); }, []);
+  useEffect(() => {
+    let active = true;
+    getDevices()
+      .then((nextDevices) => {
+        if (active) {
+          setDevices(nextDevices);
+          setError("");
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setError("Unable to load devices. Confirm that the backend and MongoDB are running.");
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSubmit = async (device) => {
     setSaving(true); setError(""); setNotice("");
@@ -75,7 +95,7 @@ function App() {
         </div>
         {error && <div className="error-banner" role="alert">{error}</div>}
         {notice && <div className="notice-banner" role="status">{notice}</div>}
-        {showForm && <DeviceForm selectedDevice={selectedDevice} onSubmit={handleSubmit} onCancel={() => { setSelectedDevice(null); setShowForm(false); }} saving={saving} />}
+        {showForm && <DeviceForm key={selectedDevice?._id || "new-device"} selectedDevice={selectedDevice} onSubmit={handleSubmit} onCancel={() => { setSelectedDevice(null); setShowForm(false); }} saving={saving} />}
         <div className="filter-bar">
           <input type="search" aria-label="Search devices" placeholder="Search name, IP or location..." value={search} onChange={(event) => setSearch(event.target.value)} />
           <select aria-label="Filter by device type" value={filterType} onChange={(event) => setFilterType(event.target.value)}><option value="All">All device types</option><option value="Router">Router</option><option value="Switch">Switch</option><option value="Server">Server</option><option value="Access Point">Access Point</option><option value="Firewall">Firewall</option></select>
