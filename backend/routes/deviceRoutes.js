@@ -4,6 +4,7 @@ const path = require("path");
 const express = require("express");
 const mongoose = require("mongoose");
 const Device = require("../models/Device");
+const MonitoringLog = require("../models/MonitoringLog");
 
 const execFileAsync = promisify(execFile);
 const router = express.Router();
@@ -58,6 +59,15 @@ router.post("/:id/monitor", validateId, async (req, res) => {
     if (!["Online", "Offline", "Unknown"].includes(result.status)) {
       return res.status(502).json({ message: "Monitoring script returned an unexpected status" });
     }
+
+    await MonitoringLog.create({
+      device: device._id,
+      ipAddress: result.ipAddress,
+      status: result.status,
+      responseTime: result.responseTime ?? null,
+      error: result.error ?? null
+    });
+
     if (result.status === "Online" || result.status === "Offline") {
       device.status = result.status;
       await device.save();
