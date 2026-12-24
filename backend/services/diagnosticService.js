@@ -48,6 +48,7 @@ async function diagnoseDevice(deviceId) {
   return {
     device: { id: device._id, deviceName: device.deviceName, ipAddress: device.ipAddress },
     ...buildDiagnosis(device, latestLog),
+    checkedAt: latestLog?.createdAt || null,
     generatedAt: new Date().toISOString(),
     method: "Rule-based diagnostic guidance (not an AI model)"
   };
