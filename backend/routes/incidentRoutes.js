@@ -54,7 +54,7 @@ router.patch("/:id/status", async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: "Invalid incident ID" });
   const { status } = req.body || {};
   if (!statuses.includes(status)) return res.status(400).json({ message: "status must be Open, Investigating or Resolved" });
-  const incident = await Incident.findByIdAndUpdate(req.params.id, { status }, { new: true, runValidators: true })
+  const incident = await Incident.findByIdAndUpdate(req.params.id, { status }, { returnDocument: "after", runValidators: true })
     .populate("device", "deviceName ipAddress deviceType");
   if (!incident) return res.status(404).json({ message: "Incident not found" });
   return res.json(incident);
