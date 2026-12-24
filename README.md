@@ -20,6 +20,7 @@ NetOps360 AI is an academic MCA main-project prototype for centralised campus ne
 - [Environment configuration](#environment-configuration)
 - [API reference](#api-reference)
 - [Monitoring behaviour](#monitoring-behaviour)
+- [Quality checks](#quality-checks)
 - [Roadmap](#roadmap)
 - [Safety and responsible use](#safety-and-responsible-use)
 - [Academic project note](#academic-project-note)
@@ -39,6 +40,7 @@ NetOps360 AI aims to provide a central web workspace for these activities. The p
 | Search and filters | Implemented: name, IP, location, device type and status |
 | Reachability monitoring | Implemented: one bounded ICMP check for a registered target |
 | Monitoring history | Implemented: recent records per device |
+| Backend API tests | Implemented: route validation, not-found handling, limits and history ordering |
 | Incident management | Planned |
 | Audit trail | Planned |
 | AI agent orchestration | Planned |
@@ -90,6 +92,7 @@ NetOps360-AI/
 │   ├── config/         # MongoDB connection
 │   ├── models/         # Device and monitoring log schemas
 │   ├── routes/         # REST API routes
+│   ├── tests/          # Backend API tests
 │   └── server.js
 ├── frontend/
 │   └── src/
@@ -105,7 +108,7 @@ NetOps360-AI/
 
 ### Prerequisites
 
-- Node.js and npm (use a current supported LTS release)
+- Node.js 22 (used by CI)
 - Python 3
 - MongoDB Community Server, running locally, or an authorised MongoDB instance
 - Git
@@ -218,6 +221,34 @@ A result of `Online` means an ICMP response was received. `Offline` means no res
 
 The prototype does not perform network-wide discovery or configuration changes. Monitoring is a manual, single-target operation.
 
+## Quality checks
+
+Run these commands before pushing changes.
+
+**Backend**
+```bash
+cd backend
+npm ci
+npm test
+npm audit --omit=dev
+```
+
+**Frontend**
+```bash
+cd frontend
+npm ci
+npm run lint
+npm run build
+```
+
+**Python monitoring**
+```bash
+cd monitoring
+python -m unittest -v
+```
+
+GitHub Actions runs backend tests and a production-dependency audit, frontend lint/build, and Python unit tests for pushes to `main` and pull requests targeting `main`. A passing workflow is evidence for these checks only; it is not a substitute for manual end-to-end testing.
+
 ## Roadmap
 
 - [x] Initial repository structure and documentation
@@ -225,7 +256,8 @@ The prototype does not perform network-wide discovery or configuration changes. 
 - [x] Device search and filters
 - [x] Single-target ICMP monitor
 - [x] Per-device monitoring history
-- [ ] Automated backend API/integration tests
+- [x] Backend API regression tests
+- [x] CI coverage for backend, frontend and Python monitoring tests
 - [ ] Incident lifecycle management
 - [ ] Audit trail for administrative and monitoring events
 - [ ] Simulated network topology integration
