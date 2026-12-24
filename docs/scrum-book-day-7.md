@@ -1,9 +1,10 @@
 # NetOps360 AI - Daily Development Record
 
-**Day:** 7
-**Date:** 24 December 2026
-**Module:** Device Monitoring History
-**Version:** 0.5
+**Day:** 7  
+**Date:** 24 December 2026  
+**Module:** Device Monitoring History  
+**Version:** 0.6  
+**Branch:** `chore/repository-hardening`
 
 ## Objective
 
@@ -11,10 +12,9 @@ Record and display historical network reachability results for registered device
 
 ## Feature Summary
 
-- **Feature:** Device Monitoring History
-- **Backend API developed:** `GET /api/monitoring/:deviceId`
-- **Frontend history interface:** Added a monitoring history panel and a **View History** action in the device list.
-- **Data displayed:** Status, response time and checked date/time.
+- **Backend API:** `GET /api/monitoring/:deviceId`
+- **Frontend:** Monitoring history panel and a **View History** action in the device list.
+- **Displayed data:** Status, response time and checked date/time.
 
 ## Work Completed
 
@@ -22,33 +22,59 @@ Record and display historical network reachability results for registered device
 2. Connected the monitor endpoint to `MonitoringLog` persistence.
 3. Added a React `MonitoringHistory` component.
 4. Added loading, empty, error and successful-history states.
-5. Added a **View History** action to every device row.
+5. Added a **View History** action to device rows.
+6. Added backend regression tests and CI coverage for backend, frontend and Python monitoring.
 
-## Test Cases and Results
+## Backend Test Results
 
-| Test case | Expected result | Result |
-|---|---|---|
-| Open monitoring history for a device with records | Show status, response time and checked date/time | To be verified in local browser |
-| Open monitoring history for a device without records | Show a useful no-history message | Implemented |
-| Provide an invalid device ID | Return HTTP 400 | Implemented |
-| Backend cannot retrieve history | Return HTTP 500 | Implemented |
-| Monitoring history is loading | Display a loading state | Implemented |
+The author reported the backend test suite completed locally with:
 
-## Screenshots
+| Measure | Result |
+|---|---:|
+| Total tests | 6 |
+| Passed | 6 |
+| Failed | 0 |
 
-Add screenshots of the working feature below after local verification:
+The six cases cover API availability, unknown routes, invalid device IDs, missing devices, invalid history limits and newest-first history ordering. The test file is `backend/tests/monitoringRoutes.test.js`.
 
-- [ ] Device list with the **View History** action
-- [ ] Monitoring history table with records
-- [ ] No-history state
-- [ ] Loading state
-- [ ] Error state
+## Continuous Integration Results
 
-## Known Issues
+GitHub Actions run #9 for commit `d9c807dddea854c531943bdd3010bce2f906ca9f` completed successfully on 24 December 2026.
 
-- End-to-end results require MongoDB, the backend API and a functioning Python/ping environment.
-- Screenshots must be captured only after the application is running and the feature is verified.
+| CI job | Result |
+|---|---|
+| Backend tests and production dependency audit | Passed |
+| Frontend ESLint and production build | Passed |
+| Python monitoring unit tests | Passed |
+
+Run: https://github.com/vincentcibin-a11y/NetOps360-AI/actions/runs/51516157989
+
+These are CI results for the recorded commit. They do not replace a local end-to-end demonstration on the development machine.
+
+## Local Evidence Still To Capture
+
+- [ ] Screenshot of the backend terminal showing all 6 tests passing.
+- [ ] Screenshot of frontend ESLint completing successfully.
+- [ ] Screenshot of the frontend production build completing successfully.
+- [ ] Dashboard showing device summary cards.
+- [ ] Device list showing the **View History** action.
+- [ ] Monitoring history with at least one record.
+- [ ] No-history state for a device with no records.
+- [ ] Loading and error states, if practical to reproduce.
+
+Save genuine screenshots under `docs/screenshots/` with descriptive names. Do not create placeholder screenshots or mark evidence complete before capturing it.
+
+## Dependency Audit Note
+
+The local full `npm audit` report previously supplied by the author showed five findings in development/test dependency paths. The CI production-only audit (`npm audit --omit=dev`) passed. Do not run `npm audit fix --force` blindly; review major-version changes and retest before changing the lockfile.
+
+## Known Limitations
+
+- End-to-end operation requires MongoDB, the backend API and a functioning Python/ICMP environment.
+- ICMP non-response does not prove a device is powered off; filtering or packet loss can cause a failed check.
+- Browser screenshots and a complete local end-to-end demonstration remain to be captured.
+- Monitoring is a manual, single-registered-target operation. Network-wide discovery and configuration changes are out of scope.
 
 ## Next Activity
 
-Complete local execution tests and add the approved screenshots to this record.
+Prepare the first sprint increment: verify device inventory and monitoring end to end, then add only the incident/diagnostic slice that can be demonstrated reliably before the first Scrum review.
