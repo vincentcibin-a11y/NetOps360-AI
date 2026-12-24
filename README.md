@@ -40,10 +40,10 @@ NetOps360 AI aims to provide a central web workspace for these activities. The p
 | Search and filters | Implemented: name, IP, location, device type and status |
 | Reachability monitoring | Implemented: one bounded ICMP check for a registered target |
 | Monitoring history | Implemented: recent records per device |
-| Backend API tests | Implemented: route validation, not-found handling, limits and history ordering |
-| Incident management | Planned |
+| Backend API tests | Implemented: device/monitoring and incident API regression coverage |
+| Incident management | Implemented: create, list, severity and Open/Investigating/Resolved lifecycle |
 | Audit trail | Planned |
-| AI agent orchestration | Planned |
+| Evidence-based diagnostics | Implemented: deterministic rule-based guidance from latest monitoring evidence (not an LLM agent) |\n| AI agent orchestration | Planned |
 | AI-generated reports | Planned |
 
 Implementation status should be changed only after the corresponding behaviour has been locally tested.
@@ -190,7 +190,7 @@ Local development base URL: `http://localhost:5000/api`.
 | PUT | `/devices/:id` | Update editable device details |
 | DELETE | `/devices/:id` | Delete a device |
 | POST | `/devices/:id/monitor` | Run one bounded ICMP check for a registered device |
-| GET | `/monitoring/:deviceId?limit=50` | Retrieve recent monitoring records (limit 1–100) |
+| GET | `/monitoring/:deviceId?limit=50` | Retrieve recent monitoring records (limit 1–100) |\n| GET | `/incidents` | List up to 100 incidents; optional `status` filter |\n| POST | `/incidents` | Create an incident linked to a registered device and latest monitoring evidence |\n| PATCH | `/incidents/:id/status` | Update status to Open, Investigating or Resolved |
 
 ### Register a lab device
 
@@ -258,7 +258,7 @@ GitHub Actions runs backend tests and a production-dependency audit, frontend li
 - [x] Per-device monitoring history
 - [x] Backend API regression tests
 - [x] CI coverage for backend, frontend and Python monitoring tests
-- [ ] Incident lifecycle management
+- [x] Incident lifecycle management\n- [x] Evidence-based rule diagnostic guidance
 - [ ] Audit trail for administrative and monitoring events
 - [ ] Simulated network topology integration
 - [ ] AI-assisted incident analysis with evidence references
