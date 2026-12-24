@@ -38,7 +38,7 @@ router.post("/", async (req, res) => {
       ipAddress: diagnosis.device.ipAddress,
       observedStatus: diagnosis.observedStatus,
       responseTime: diagnosis.responseTime,
-      checkedAt: diagnosis.generatedAt
+      checkedAt: diagnosis.checkedAt
     },
     diagnosis: {
       summary: diagnosis.summary,
