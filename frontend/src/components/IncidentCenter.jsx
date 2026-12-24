@@ -24,7 +24,20 @@ function IncidentCenter({ devices }) {
     }
   }, []);
 
-  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => {
+    let active = true;
+    getIncidents()
+      .then((records) => {
+        if (active) setIncidents(records);
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.response?.data?.message || "Unable to load incidents.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
 
   const handleCreate = async (event) => {
     event.preventDefault();
