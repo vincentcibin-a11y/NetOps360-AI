@@ -30,7 +30,7 @@ Author-reported local result on 24 December 2026: 6 passed, 0 failed.
 
 | Test | Expected result | Status |
 |---|---|---|
-| Create without valid device ID | HTTP 400 | Pending CI/local execution |
+| Create without valid device ID | HTTP 400 | Passed in GitHub Actions run #19; local manual verification pending |
 | Create incident | HTTP 201; device, evidence and diagnosis stored | Pending CI/local execution |
 | List and filter incidents | HTTP 200; populated device and correct filter | Pending CI/local execution |
 | Unsupported filter | HTTP 400 | Pending CI/local execution |
@@ -51,7 +51,7 @@ GitHub Actions run #10 on 24 December 2026 passed all three jobs for the pre-inc
 - Frontend ESLint and production build.
 - Python monitoring unit tests.
 
-The incident feature branch requires its own green CI run and local validation before it can be marked complete.
+GitHub Actions run #19 passed all three jobs for the incident feature branch. Local manual verification with MongoDB and the browser is still required before the feature is accepted as fully demonstrated.
 
 ## Manual test checklist
 
