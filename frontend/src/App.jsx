@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import DeviceForm from "./components/DeviceForm";
 import DeviceList from "./components/DeviceList";
-import { createDevice, deleteDevice, getDevices, monitorDevice, updateDevice } from "./services/api";
+import MonitoringHistory from "./components/MonitoringHistory";
+import { createDevice, deleteDevice, getDevices, getMonitoringHistory, monitorDevice, updateDevice } from "./services/api";
 import "./App.css";
 
 function App() {
@@ -14,6 +15,10 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [monitoringId, setMonitoringId] = useState("");
+  const [historyDevice, setHistoryDevice] = useState(null);
+  const [history, setHistory] = useState([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
 
@@ -78,6 +83,20 @@ function App() {
     finally { setMonitoringId(""); }
   };
 
+  const handleViewHistory = async (device) => {
+    setHistoryDevice(device);
+    setHistoryLoading(true);
+    setHistory([]);
+    setHistoryError("");
+    try {
+      setHistory(await getMonitoringHistory(device._id));
+    } catch (requestError) {
+      setHistoryError(requestError.response?.data?.message || "Unable to load monitoring history.");
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
   const normalizedSearch = search.trim().toLowerCase();
   const filteredDevices = devices.filter((device) => {
     const matchesSearch = !normalizedSearch || [device.deviceName, device.ipAddress, device.location].filter(Boolean).some((value) => value.toLowerCase().includes(normalizedSearch));
@@ -101,7 +120,20 @@ function App() {
           <select aria-label="Filter by device type" value={filterType} onChange={(event) => setFilterType(event.target.value)}><option value="All">All device types</option><option value="Router">Router</option><option value="Switch">Switch</option><option value="Server">Server</option><option value="Access Point">Access Point</option><option value="Firewall">Firewall</option></select>
           <select aria-label="Filter by status" value={filterStatus} onChange={(event) => setFilterStatus(event.target.value)}><option value="All">All statuses</option><option value="Online">Online</option><option value="Offline">Offline</option><option value="Unknown">Unknown</option></select>
         </div>
-        <DeviceList devices={filteredDevices} loading={loading} monitoringId={monitoringId} onMonitor={handleMonitor} onEdit={handleEdit} onDelete={handleDelete} />
+        <DeviceList devices={filteredDevices} loading={loading} monitoringId={monitoringId} historyId={historyLoading ? historyDevice?._id : ""} onMonitor={handleMonitor} onViewHistory={handleViewHistory} onEdit={handleEdit} onDelete={handleDelete} />
+        {historyDevice && (
+          <MonitoringHistory
+            device={historyDevice}
+            history={history}
+            loading={historyLoading}
+            error={historyError}
+            onClose={() => {
+              setHistoryDevice(null);
+              setHistory([]);
+              setHistoryError("");
+            }}
+          />
+        )}
       </section>
     </main>
   );

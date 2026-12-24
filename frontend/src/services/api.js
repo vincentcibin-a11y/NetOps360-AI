@@ -11,3 +11,5 @@ export const createDevice = async (device) => (await api.post("/devices", device
 export const updateDevice = async (id, device) => (await api.put(`/devices/${id}`, device)).data;
 export const deleteDevice = async (id) => (await api.delete(`/devices/${id}`)).data;
 export const monitorDevice = async (id) => (await api.post(`/devices/${id}/monitor`)).data;
+export const getMonitoringHistory = async (id) =>
+  (await api.get(`/monitoring/${id}`)).data;
