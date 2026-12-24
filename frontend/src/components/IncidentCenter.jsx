@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createIncident, getIncidents, updateIncidentStatus } from "../services/api";
 
 function IncidentCenter({ devices }) {
@@ -12,7 +12,7 @@ function IncidentCenter({ devices }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
-  const refresh = async () => {
+  const refresh = useCallback(async () => {
     setLoading(true);
     try {
       setIncidents(await getIncidents());
@@ -22,9 +22,9 @@ function IncidentCenter({ devices }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  useEffect(() => { refresh(); }, []);
+  useEffect(() => { refresh(); }, [refresh]);
 
   const handleCreate = async (event) => {
     event.preventDefault();
