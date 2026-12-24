@@ -18,8 +18,8 @@ Provide a centralised, safe and understandable workspace for campus network admi
 | PB-03 | I can filter and search devices | Should | Search by name/IP/location and filter by type/status | Implemented; verify locally |
 | PB-04 | I can check one registered lab device | Must | One bounded ICMP check returns Online/Offline/Unknown | Implemented; verify locally |
 | PB-05 | I can inspect recent monitoring history | Must | Records are persisted and returned newest first with a bounded limit | Implemented; 6 backend tests reported passing |
-| PB-06 | I can record and track an incident | Must | Incident links to a device and evidence; supports Open, Investigating and Resolved | Implemented in feature branch; CI/local validation pending |
-| PB-07 | I can view diagnostic guidance | Should | Guidance cites stored evidence and is labelled rule-based | Implemented in feature branch; CI/local validation pending |
+| PB-06 | I can record and track an incident | Must | Incident links to a device and evidence; supports Open, Investigating and Resolved | Implemented and locally demonstrated; 12 backend tests passing |
+| PB-07 | I can view diagnostic guidance | Should | Guidance cites stored evidence and is labelled rule-based | Implemented and locally demonstrated |
 | PB-08 | I can prepare an operational report | Could | Export a concise report from verified inventory, monitoring and incident data | Pending; implement only after core features are stable |
 | PB-09 | I can review an audit trail | Could | Administrative changes are recorded with timestamps | Pending |
 | PB-10 | I can see multi-agent orchestration | Future | Separate agents operate through a controlled orchestrator and human approval | Future work; not part of first review |

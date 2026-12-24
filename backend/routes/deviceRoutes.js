@@ -49,9 +49,12 @@ router.post("/:id/monitor", validateId, async (req, res) => {
   const device = await Device.findById(req.params.id);
   if (!device) return res.status(404).json({ message: "Device not found" });
   const scriptPath = path.resolve(__dirname, "../../monitoring/monitor.py");
-  const python = process.platform === "win32" ? "python" : "python3";
+  const python = process.platform === "win32" ? "py" : "python3";
+  const pythonArgs = process.platform === "win32"
+    ? ["-3", scriptPath, device.ipAddress]
+    : [scriptPath, device.ipAddress];
   try {
-    const { stdout } = await execFileAsync(python, [scriptPath, device.ipAddress], { timeout: 6000, windowsHide: true, maxBuffer: 64 * 1024 });
+    const { stdout } = await execFileAsync(python, pythonArgs, { timeout: 6000, windowsHide: true, maxBuffer: 64 * 1024 });
     let result;
     try { result = JSON.parse(stdout); } catch {
       return res.status(502).json({ message: "Monitoring script returned invalid output" });

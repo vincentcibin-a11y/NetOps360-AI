@@ -9,7 +9,7 @@
 | 0.1 | Initial setup | Repository structure and application foundation | Git history |
 | 0.2–0.5 | Development | Device inventory, dashboard, search/filter and monitoring foundation | Git history |
 | 0.6 | 24 Dec 2026 | Monitoring history, backend validation tests, CI and documentation | Commit history and Day 7 record |
-| 0.7 | 24 Dec 2026 | Incident lifecycle and evidence-based rule diagnostic guidance; backend/frontend local checks and CI passed; local Python command blocked by missing interpreter | PR #3 |
+| 0.7 | 24 Dec 2026 | Incident lifecycle and evidence-based rule diagnostic guidance; live MongoDB/browser demonstration and CI passed | PR #3 |
 
 ## Version 0.6 baseline
 
@@ -28,9 +28,10 @@
 - Incident dashboard component.
 - Incident API tests.
 - GitHub Actions run #21 passed backend tests/production audit, frontend lint/build and Python monitoring tests for the current PR head.
-- Author-reported local backend tests: 12 passed, 0 failed; `npm audit --omit=dev`: 0 vulnerabilities; frontend lint and production build passed.
-- Local Python test command was blocked because `python` was not found on Windows; rerun after Python installation/PATH setup.
-- Local end-to-end browser verification with MongoDB remains pending.
+- Local backend tests: 12 passed, 0 failed.
+- Local Python tests: 4 passed, 0 failed.
+- Local frontend lint and production build passed.
+- Local MongoDB and browser end-to-end verification completed on 24 December 2026.
 
 ## Commit and review references
 

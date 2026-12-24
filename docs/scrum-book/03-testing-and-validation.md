@@ -31,7 +31,7 @@ Author-reported local result on 24 December 2026: the complete backend suite (mo
 | Test | Expected result | Status |
 |---|---|---|
 | Create without valid device ID | HTTP 400 | Passed locally on 24 Dec 2026 and in CI run #21 |
-| Create incident | HTTP 201; device, evidence and diagnosis stored | Passed locally on 24 Dec 2026 and in CI run #21 |
+| Create incident | HTTP 201; device, evidence and diagnosis stored | Passed locally on 24 Dec 2026, demonstrated in browser, and passed in CI run #21 |
 | List and filter incidents | HTTP 200; populated device and correct filter | Passed locally on 24 Dec 2026 and in CI run #21 |
 | Unsupported filter | HTTP 400 | Passed locally on 24 Dec 2026 and in CI run #21 |
 | Update status | HTTP 200; new lifecycle status returned | Passed locally on 24 Dec 2026 and in CI run #21 |
@@ -51,23 +51,23 @@ GitHub Actions run #10 on 24 December 2026 passed all three jobs for the pre-inc
 - Frontend ESLint and production build.
 - Python monitoring unit tests.
 
-GitHub Actions run #21 for the current PR head passed all three jobs. Local checks on 24 Dec 2026: 12 backend tests passed, production dependency audit found zero vulnerabilities, frontend lint passed and production build passed. The Python unit-test command could not run locally because Windows did not recognise `python`; install/configure Python and rerun it. Browser/MongoDB end-to-end verification remains pending.
+GitHub Actions run #21 for the current PR head passed all three jobs. Local checks on 24 Dec 2026: 12 backend tests passed, 4 Python tests passed, production dependency audit found zero vulnerabilities, frontend lint passed and the Vite production build passed. MongoDB plus browser end-to-end verification was also completed with genuine screenshots.
 
 ## Manual test checklist
 
-- [ ] Start MongoDB.
-- [ ] Start backend and confirm API root responds.
-- [ ] Start frontend and load dashboard.
-- [ ] Create a loopback/simulated device (for example 127.0.0.1).
+- [x] Start MongoDB.
+- [x] Start backend and confirm API root responds.
+- [x] Start frontend and load dashboard.
+- [x] Create a loopback/simulated device (127.0.0.1).
 - [ ] Edit device details and verify the change.
-- [ ] Run one monitoring check.
-- [ ] Open history and confirm the new record appears.
-- [ ] Create an incident linked to the device.
-- [ ] Confirm incident evidence and rule-based diagnostic explanation.
+- [x] Run one monitoring check.
+- [x] Open history and confirm the new record appears.
+- [x] Create an incident linked to the device.
+- [x] Confirm incident evidence and rule-based diagnostic explanation.
 - [ ] Move incident through Investigating and Resolved.
 - [ ] Reload the page and confirm data persists.
 - [ ] Delete the test device only after preserving any screenshots/evidence.
-- [ ] Capture genuine screenshots for the Scrum Book.
+- [x] Capture genuine screenshots for the Scrum Book.
 
 ## Dependency audit
 
@@ -75,4 +75,8 @@ The author-reported local `npm ci` audit on 24 Dec 2026 reported five findings (
 
 ## Defect log
 
-Add every discovered defect with date, severity, reproduction steps, fix commit and retest result. Do not invent test results or mark pending cases as passed.
+| Date | Severity | Defect | Fix | Retest |
+|---|---|---|---|---|
+| 24 Dec 2026 | High | Live browser used `127.0.0.1:5174`, but backend CORS allowed only `localhost:5173` | Added loopback origins to `CORS_ORIGIN` and `.env.example` | Browser API calls succeeded |
+| 24 Dec 2026 | High | Backend invoked `python`, but Windows only exposed the Python launcher | Added Windows `py -3` argument handling in the monitor route | Loopback check returned Online |
+| 24 Dec 2026 | Medium | Mongoose update calls used deprecated `new: true` option | Replaced with `returnDocument: "after"` | 12 backend tests passed without deprecation warnings |

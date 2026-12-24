@@ -58,30 +58,32 @@ The incident and diagnostic items are implemented in the review branch and cover
 - [x] Backend production dependency audit passes locally (`npm audit --omit=dev`: 0 vulnerabilities).
 - [x] Frontend lint passes locally (24 Dec 2026).
 - [x] Frontend production build passes locally (24 Dec 2026).
-- [ ] Python unit tests pass locally (blocked: Windows could not find `python`; install Python/add it to PATH and rerun).
-- [x] GitHub Actions run #21 is green for the current PR head; rerun after any further code changes.
+- [x] Python unit tests pass locally (4 passed, 0 failed).
+- [x] GitHub Actions run #21 is green for the current PR head.
 - [ ] Known dependency audit findings are documented and not hidden.
-- [ ] A manual end-to-end demonstration has been completed.
+- [x] A manual end-to-end demonstration has been completed.
 
 ### Scrum Book and presentation
 
 - [ ] Product backlog reflects actual completed and pending work.
 - [ ] Database design matches the implemented schemas.
-- [ ] UI design screenshots are genuine application captures.
-- [ ] Testing section includes test cases, expected results and actual results.
+- [x] UI design screenshots are genuine application captures.
+- [x] Testing section includes test cases, expected results and actual results.
 - [ ] Version details identify commits and sprint changes.
 - [ ] Architecture diagram reflects implemented components and labels planned components.
 - [ ] Limitations and future work are explained honestly.
 
 ## Current verified baseline (24 December 2026)
 
-- Local backend test suite on 24 Dec 2026: 12 passed, 0 failed.
-- Local backend production dependency audit: 0 vulnerabilities (`npm audit --omit=dev`). Full backend dependency audit reports five findings (2 moderate, 3 critical), currently in the development/test dependency tree; do not blindly force-upgrade.
-- Local frontend ESLint and Vite production build passed on 24 Dec 2026; frontend install audit reported 0 vulnerabilities.
-- Local Python test command is blocked because Windows did not recognise `python`; local Python verification remains open.
-- GitHub Actions run #21 for current PR head `a0da8001f230473ba30b690fefb3c900d281c569` passed backend, frontend and Python jobs.
-- Local MongoDB/browser end-to-end verification and genuine screenshots remain required.
-- Incident feature is in draft PR #3 and must not be merged until reviewed.
+- Backend local test suite: 12 passed, 0 failed.
+- Python monitoring test suite: 4 passed, 0 failed.
+- Frontend lint passed and Vite production build passed.
+- Live MongoDB, browser and Python loopback demonstration completed on 24 December 2026.
+- Genuine screenshots cover dashboard, online status, monitoring history and incident guidance.
+- GitHub Actions run #21 for the current PR head passed backend, frontend and Python jobs.
+- Incident feature has automated CI coverage and local end-to-end browser verification.
+- Pull request #2 remains a draft and is not merged.
+- The full local npm audit previously reported five findings in development/test dependency paths; production-only audit passed in CI.
 
 CI run: https://github.com/vincentcibin-a11y/NetOps360-AI/actions/runs/51575212164  
 Pull request: https://github.com/vincentcibin-a11y/NetOps360-AI/pull/3

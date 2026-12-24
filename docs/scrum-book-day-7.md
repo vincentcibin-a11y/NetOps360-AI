@@ -53,16 +53,15 @@ These are CI results for the recorded commit. They do not replace a local end-to
 
 ## Local Evidence Still To Capture
 
-- [ ] Screenshot of the backend terminal showing all 6 tests passing.
-- [ ] Screenshot of frontend ESLint completing successfully.
-- [ ] Screenshot of the frontend production build completing successfully.
-- [ ] Dashboard showing device summary cards.
-- [ ] Device list showing the **View History** action.
-- [ ] Monitoring history with at least one record.
-- [ ] No-history state for a device with no records.
-- [ ] Loading and error states, if practical to reproduce.
+- [x] Genuine live dashboard capture.
+- [x] Genuine live online-device capture.
+- [x] Genuine live monitoring-history capture.
+- [x] Genuine live incident capture.
 
-Save genuine screenshots under `docs/screenshots/` with descriptive names. Do not create placeholder screenshots or mark evidence complete before capturing it.
+- [Live dashboard](/docs/screenshots/live-dashboard.png)
+- [Live online device](/docs/screenshots/live-online-device.png)
+- [Live monitoring history](/docs/screenshots/live-monitoring-history.png)
+- [Live incident record](/docs/screenshots/live-incident.png)
 
 ## Dependency Audit Note
 
@@ -72,7 +71,7 @@ The local full `npm audit` report previously supplied by the author showed five 
 
 - End-to-end operation requires MongoDB, the backend API and a functioning Python/ICMP environment.
 - ICMP non-response does not prove a device is powered off; filtering or packet loss can cause a failed check.
-- Browser screenshots and a complete local end-to-end demonstration remain to be captured.
+- Local end-to-end demonstration completed on 24 December 2026 with MongoDB, the live backend/frontend and loopback ICMP.
 - Monitoring is a manual, single-registered-target operation. Network-wide discovery and configuration changes are out of scope.
 
 ## Next Activity
