@@ -27,6 +27,20 @@ test("rejects an invalid device identifier", async () => {
   assert.equal(response.body.message, "Invalid device ID");
 });
 
+test("reports API availability", async () => {
+  const response = await request(app).get("/");
+
+  assert.equal(response.status, 200);
+  assert.equal(response.body.message, "NetOps360 AI API is running");
+});
+
+test("returns JSON for an unknown route", async () => {
+  const response = await request(app).get("/api/unknown");
+
+  assert.equal(response.status, 404);
+  assert.equal(response.body.message, "Route not found");
+});
+
 test("returns 404 when the device does not exist", async () => {
   const missingId = new mongoose.Types.ObjectId();
 

@@ -39,10 +39,12 @@ Record and display historical network reachability results for registered device
 
 The automated monitoring-history suite is in `backend/tests/monitoringRoutes.test.js` and uses MongoMemoryServer with Supertest. It ran successfully with Node's built-in test runner:
 
-- **Tests:** 4
-- **Passed:** 4
+- **Tests:** 6
+- **Passed:** 6
 - **Failed:** 0
-- **Duration:** 4.48 seconds
+- **Duration:** Initial MongoDB binary setup 406.78 seconds; subsequent runs use the cached binary
+
+Additional API availability and unknown-route tests were added, bringing the suite to six cases.
 
 ## Backend API Validation
 
@@ -67,6 +69,16 @@ Verified in the `frontend` directory on 24 December 2026:
 | ESLint | `npm run lint` | Passed with no findings |
 | Production build | `npm run build` | Passed; Vite transformed 80 modules |
 | Output | `dist/index.html`, CSS and JavaScript bundles | Generated successfully |
+
+## CI Validation
+
+GitHub Actions now runs the backend test suite in a dedicated Node.js 22 job before frontend and Python validation.
+
+| CI job | Command |
+|---|---|
+| Backend API tests | `npm ci && npm test` |
+| Frontend lint and build | `npm ci && npm run lint && npm run build` |
+| Python monitoring tests | `python -m unittest -v` |
 
 ## Bugs Identified and Fixes
 
@@ -108,7 +120,7 @@ Repository: https://github.com/vincentcibin-a11y/NetOps360-AI
 ## Known Issues
 
 - End-to-end results require MongoDB, the backend API and a functioning Python/ping environment.
-- Python monitoring tests could not be executed on this Windows host because no `python` executable was available through the configured command aliases.
+- The initial MongoDB-memory-server run downloads a MongoDB binary; first-time test execution can be slower than subsequent runs.
 - Browser screenshots are pending because the final application demonstration has not yet been captured.
 
 ## Next Activity
