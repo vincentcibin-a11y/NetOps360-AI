@@ -81,7 +81,7 @@ router.post("/:id/monitor", validateId, async (req, res) => {
 
 router.put("/:id", validateId, validateDevicePayload, async (req, res) => {
   if (Object.keys(req.body).length === 0) return res.status(400).json({ message: "Provide at least one editable device field to update" });
-  const device = await Device.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true, strict: "throw" });
+  const device = await Device.findByIdAndUpdate(req.params.id, req.body, { returnDocument: "after", runValidators: true, strict: "throw" });
   if (!device) return res.status(404).json({ message: "Device not found" });
   res.json(device);
 });

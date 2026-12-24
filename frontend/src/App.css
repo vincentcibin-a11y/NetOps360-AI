@@ -569,3 +569,66 @@
     display: none;
   }
 }
+
+
+.incident-panel {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(27, 39, 67, 0.045);
+}
+.incident-heading, .incident-card-top, .incident-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.incident-heading h2 { margin: 0; color: var(--text); font-size: 18px; }
+.incident-heading p { margin: 5px 0 0; color: var(--text-muted); font-size: 13px; }
+.incident-form {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 0.7fr;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafbfe;
+}
+.incident-form .field input, .incident-form .field select, .incident-footer select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid #dfe5ef;
+  border-radius: 8px;
+  background: #fff;
+}
+.incident-description { grid-column: 1 / 3; }
+.incident-submit { display: flex; align-items: flex-end; }
+.incident-submit button { width: 100%; }
+.incident-list { display: grid; gap: 12px; }
+.incident-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.incident-card h3 { margin: 0; color: var(--text); font-size: 15px; }
+.incident-card-top p { margin: 5px 0 0; color: var(--text-muted); font-size: 12px; }
+.incident-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.severity-tag, .incident-status { padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #f1f4f8; color: #566176; }
+.severity-tag.low { background: #edf8f1; color: #177245; }
+.severity-tag.medium { background: #fff8e8; color: #8a5a10; }
+.severity-tag.high, .severity-tag.critical { background: #fff0f0; color: #a33131; }
+.incident-description-text { color: #58647a; font-size: 13px; }
+.diagnosis-box { margin-top: 12px; padding: 13px; border-radius: 8px; background: #f6f8fc; }
+.diagnosis-box strong { display: block; margin-bottom: 4px; color: #34415a; font-size: 12px; }
+.diagnosis-box p { margin: 0 0 10px; color: #59647a; font-size: 13px; line-height: 1.5; }
+.diagnosis-box small { display: block; margin-top: 5px; color: #77829a; font-size: 11px; line-height: 1.4; }
+.incident-footer { margin-top: 12px; color: var(--text-muted); font-size: 11px; }
+.incident-footer select { min-height: 34px; width: auto; font-size: 12px; }
+.diagnostic-disclaimer { margin: 12px 0 0; color: #77829a; font-size: 11px; line-height: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 760px) {
+  .incident-form { grid-template-columns: 1fr; }
+  .incident-description { grid-column: auto; }
+  .incident-heading, .incident-card-top, .incident-footer { align-items: flex-start; flex-direction: column; }
+  .incident-tags { margin-top: 8px; }
+}

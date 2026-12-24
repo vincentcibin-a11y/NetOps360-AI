@@ -5,6 +5,7 @@ const cors = require("cors");
 const connectDB = require("./config/db");
 const deviceRoutes = require("./routes/deviceRoutes");
 const monitoringRoutes = require("./routes/monitoringRoutes");
+const incidentRoutes = require("./routes/incidentRoutes");
 
 const app = express();
 
@@ -20,7 +21,7 @@ app.use(cors({
     if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
     return callback(new Error("Origin is not allowed by CORS"));
   },
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type"],
   optionsSuccessStatus: 204
 }));
@@ -32,6 +33,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/devices", deviceRoutes);
 app.use("/api/monitoring", monitoringRoutes);
+app.use("/api/incidents", incidentRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });

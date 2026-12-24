@@ -6,8 +6,8 @@ NetOps360 AI is an academic MCA main-project prototype for centralised campus ne
 
 > **Status:** Active development · Academic prototype  
 > **Primary users:** Campus and university network administrators  
-> **Implemented foundation:** Device inventory, dashboard summaries, single-device ICMP reachability checks and monitoring history  
-> **Planned work:** Incident management, audit trail and AI-assisted investigation/reporting
+> **Implemented foundation:** Device inventory, dashboard summaries, single-device ICMP reachability checks, monitoring history, incident lifecycle and deterministic evidence-based diagnostic guidance  
+> **Planned work:** Audit trail, simulated topology integration, AI-assisted investigation and report generation
 
 ## Contents
 
@@ -40,9 +40,10 @@ NetOps360 AI aims to provide a central web workspace for these activities. The p
 | Search and filters | Implemented: name, IP, location, device type and status |
 | Reachability monitoring | Implemented: one bounded ICMP check for a registered target |
 | Monitoring history | Implemented: recent records per device |
-| Backend API tests | Implemented: route validation, not-found handling, limits and history ordering |
-| Incident management | Planned |
+| Backend API tests | Implemented: device/monitoring and incident API regression coverage |
+| Incident management | Implemented: create, list, severity and Open/Investigating/Resolved lifecycle |
 | Audit trail | Planned |
+| Evidence-based diagnostics | Implemented: deterministic rule-based guidance from latest monitoring evidence (not an LLM agent) |
 | AI agent orchestration | Planned |
 | AI-generated reports | Planned |
 
@@ -100,8 +101,9 @@ NetOps360-AI/
 │       ├── services/
 │       ├── App.jsx
 │       └── App.css
-├── monitoring/         # Python ICMP check and unit tests
-└── docs/               # Architecture, security and Scrum Book
+├── monitoring/         # Python ICMP check, unit tests and setup guide
+│   └── README.md
+└── docs/               # Architecture, security, Scrum Book and review evidence
 ```
 
 ## Local setup
@@ -191,6 +193,9 @@ Local development base URL: `http://localhost:5000/api`.
 | DELETE | `/devices/:id` | Delete a device |
 | POST | `/devices/:id/monitor` | Run one bounded ICMP check for a registered device |
 | GET | `/monitoring/:deviceId?limit=50` | Retrieve recent monitoring records (limit 1–100) |
+| GET | `/incidents` | List up to 100 incidents; optional `status` filter |
+| POST | `/incidents` | Create an incident linked to a registered device and latest monitoring evidence |
+| PATCH | `/incidents/:id/status` | Update status to Open, Investigating or Resolved |
 
 ### Register a lab device
 
@@ -247,6 +252,8 @@ cd monitoring
 python -m unittest -v
 ```
 
+On Windows, use `py -m unittest -v` if the Python launcher is installed. See [monitoring/README.md](monitoring/README.md) for Windows setup, manual checks and status interpretation.
+
 GitHub Actions runs backend tests and a production-dependency audit, frontend lint/build, and Python unit tests for pushes to `main` and pull requests targeting `main`. A passing workflow is evidence for these checks only; it is not a substitute for manual end-to-end testing.
 
 ## Roadmap
@@ -258,12 +265,13 @@ GitHub Actions runs backend tests and a production-dependency audit, frontend li
 - [x] Per-device monitoring history
 - [x] Backend API regression tests
 - [x] CI coverage for backend, frontend and Python monitoring tests
-- [ ] Incident lifecycle management
+- [x] Incident lifecycle management
+- [x] Evidence-based rule diagnostic guidance
 - [ ] Audit trail for administrative and monitoring events
 - [ ] Simulated network topology integration
 - [ ] AI-assisted incident analysis with evidence references
 - [ ] Human-reviewed operational report generation
-- [ ] End-to-end tests and demonstration readiness
+- [ ] End-to-end browser verification and demonstration evidence
 
 ## Safety and responsible use
 
