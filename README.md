@@ -6,8 +6,8 @@ NetOps360 AI is an academic MCA main-project prototype for centralised campus ne
 
 > **Status:** Active development · Academic prototype  
 > **Primary users:** Campus and university network administrators  
-> **Implemented foundation:** Device inventory, dashboard summaries, single-device ICMP reachability checks and monitoring history  
-> **Planned work:** Incident management, audit trail and AI-assisted investigation/reporting
+> **Implemented foundation:** Device inventory, dashboard summaries, single-device ICMP reachability checks, monitoring history, incident lifecycle and deterministic evidence-based diagnostic guidance  
+> **Planned work:** Audit trail, simulated topology integration, AI-assisted investigation and report generation
 
 ## Contents
 
@@ -268,7 +268,7 @@ GitHub Actions runs backend tests and a production-dependency audit, frontend li
 - [ ] Simulated network topology integration
 - [ ] AI-assisted incident analysis with evidence references
 - [ ] Human-reviewed operational report generation
-- [ ] End-to-end tests and demonstration readiness
+- [ ] End-to-end browser verification and demonstration evidence
 
 ## Safety and responsible use
 
