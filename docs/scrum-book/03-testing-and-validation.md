@@ -24,18 +24,18 @@
 | Limit greater than 100 | HTTP 400 | Passed in reported six-test suite |
 | History ordering and limit | Newest record first; requested count respected | Passed in reported six-test suite |
 
-Author-reported local result on 24 December 2026: 6 passed, 0 failed.
+Author-reported local result on 24 December 2026: the complete backend suite (monitoring-history/device and incident tests) passed 12 tests, 0 failed.
 
 ## Incident API tests added in feature branch
 
 | Test | Expected result | Status |
 |---|---|---|
-| Create without valid device ID | HTTP 400 | Passed in GitHub Actions run #19; local manual verification pending |
-| Create incident | HTTP 201; device, evidence and diagnosis stored | Pending CI/local execution |
-| List and filter incidents | HTTP 200; populated device and correct filter | Pending CI/local execution |
-| Unsupported filter | HTTP 400 | Pending CI/local execution |
-| Update status | HTTP 200; new lifecycle status returned | Pending CI/local execution |
-| Unsupported lifecycle status | HTTP 400 | Pending CI/local execution |
+| Create without valid device ID | HTTP 400 | Passed locally on 24 Dec 2026 and in CI run #21 |
+| Create incident | HTTP 201; device, evidence and diagnosis stored | Passed locally on 24 Dec 2026 and in CI run #21 |
+| List and filter incidents | HTTP 200; populated device and correct filter | Passed locally on 24 Dec 2026 and in CI run #21 |
+| Unsupported filter | HTTP 400 | Passed locally on 24 Dec 2026 and in CI run #21 |
+| Update status | HTTP 200; new lifecycle status returned | Passed locally on 24 Dec 2026 and in CI run #21 |
+| Unsupported lifecycle status | HTTP 400 | Passed locally on 24 Dec 2026 and in CI run #21 |
 
 ## Python monitoring tests
 
@@ -51,7 +51,7 @@ GitHub Actions run #10 on 24 December 2026 passed all three jobs for the pre-inc
 - Frontend ESLint and production build.
 - Python monitoring unit tests.
 
-GitHub Actions run #19 passed all three jobs for the incident feature branch. Local manual verification with MongoDB and the browser is still required before the feature is accepted as fully demonstrated.
+GitHub Actions run #21 for the current PR head passed all three jobs. Local checks on 24 Dec 2026: 12 backend tests passed, production dependency audit found zero vulnerabilities, frontend lint passed and production build passed. The Python unit-test command could not run locally because Windows did not recognise `python`; install/configure Python and rerun it. Browser/MongoDB end-to-end verification remains pending.
 
 ## Manual test checklist
 
@@ -71,7 +71,7 @@ GitHub Actions run #19 passed all three jobs for the incident feature branch. Lo
 
 ## Dependency audit
 
-The author previously reported five findings in the full local npm audit, associated with development/test dependency paths. The production-only audit passed in CI run #10. Review and remediate development dependency advisories without blindly applying breaking upgrades. Record the final audit output and package versions.
+The author-reported local `npm ci` audit on 24 Dec 2026 reported five findings (2 moderate, 3 critical) in the full dependency tree. `npm audit --omit=dev` returned zero vulnerabilities. The frontend install audit returned zero vulnerabilities. Review development/test dependency advisories separately; do not use `npm audit fix --force` without reviewing breaking changes. `mongodb-memory-server` printed a pending install-script approval warning; review the package script before approving it. Mongoose printed a deprecation warning for `findOneAndUpdate({ new: true })`; consider `returnDocument: 'after'` in the affected code.
 
 ## Defect log
 
