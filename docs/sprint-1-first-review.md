@@ -23,7 +23,7 @@ Demonstrate a stable, working vertical slice of the campus network operations pr
 | Could | Simple report/export for the demonstration | Only if core features are stable |
 | Out of scope for this review | Autonomous network configuration, network-wide scanning, production deployment and fully autonomous multi-agent operations | Do not claim these are implemented |
 
-The incident and diagnostic items are proposed sprint work, not completed features. Update their status only after implementation and testing.
+The incident and diagnostic items are implemented in the review branch and covered by automated tests. The diagnostic is deterministic/rule-based, not an LLM or autonomous agent. Local browser/MongoDB demonstration is still required.
 
 ## Demonstration sequence
 
@@ -54,11 +54,12 @@ The incident and diagnostic items are proposed sprint work, not completed featur
 
 ### Quality
 
-- [ ] Backend tests pass locally.
-- [ ] Frontend lint passes locally.
-- [ ] Frontend production build passes locally.
-- [ ] Python unit tests pass locally.
-- [ ] GitHub Actions is green for the final review commit.
+- [x] Backend tests pass locally (12 passed, 0 failed on 24 Dec 2026).
+- [x] Backend production dependency audit passes locally (`npm audit --omit=dev`: 0 vulnerabilities).
+- [x] Frontend lint passes locally (24 Dec 2026).
+- [x] Frontend production build passes locally (24 Dec 2026).
+- [ ] Python unit tests pass locally (blocked: Windows could not find `python`; install Python/add it to PATH and rerun).
+- [x] GitHub Actions run #21 is green for the current PR head; rerun after any further code changes.
 - [ ] Known dependency audit findings are documented and not hidden.
 - [ ] A manual end-to-end demonstration has been completed.
 
@@ -74,15 +75,16 @@ The incident and diagnostic items are proposed sprint work, not completed featur
 
 ## Current verified baseline (24 December 2026)
 
-- Backend baseline test suite: author-reported local result of 6 passed, 0 failed.
-- GitHub Actions run #19 for incident feature commit `5f73e94172bdcdb86e7945c6aa056e6677d18f17`: backend tests/production audit, frontend ESLint/build and Python monitoring tests all passed.
-- Incident feature has automated CI coverage; local end-to-end browser verification remains pending.
-- Pull request #2 remains a draft and is not merged.
-- The author-reported full local npm audit had five findings in development/test dependency paths; production-only audit passed in CI.
-- Local end-to-end demo and browser screenshots are still required.
+- Local backend test suite on 24 Dec 2026: 12 passed, 0 failed.
+- Local backend production dependency audit: 0 vulnerabilities (`npm audit --omit=dev`). Full backend dependency audit reports five findings (2 moderate, 3 critical), currently in the development/test dependency tree; do not blindly force-upgrade.
+- Local frontend ESLint and Vite production build passed on 24 Dec 2026; frontend install audit reported 0 vulnerabilities.
+- Local Python test command is blocked because Windows did not recognise `python`; local Python verification remains open.
+- GitHub Actions run #21 for current PR head `a0da8001f230473ba30b690fefb3c900d281c569` passed backend, frontend and Python jobs.
+- Local MongoDB/browser end-to-end verification and genuine screenshots remain required.
+- Incident feature is in draft PR #3 and must not be merged until reviewed.
 
-CI run: https://github.com/vincentcibin-a11y/NetOps360-AI/actions/runs/51573469185  
-Pull request: https://github.com/vincentcibin-a11y/NetOps360-AI/pull/2
+CI run: https://github.com/vincentcibin-a11y/NetOps360-AI/actions/runs/51575212164  
+Pull request: https://github.com/vincentcibin-a11y/NetOps360-AI/pull/3
 
 ## Review outcome record
 
