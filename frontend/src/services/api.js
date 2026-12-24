@@ -13,3 +13,8 @@ export const deleteDevice = async (id) => (await api.delete(`/devices/${id}`)).d
 export const monitorDevice = async (id) => (await api.post(`/devices/${id}/monitor`)).data;
 export const getMonitoringHistory = async (id, limit = 50) =>
   (await api.get(`/monitoring/${id}`, { params: { limit } })).data;
+
+export const getIncidents = async () => (await api.get("/incidents")).data;
+export const createIncident = async (incident) => (await api.post("/incidents", incident)).data;
+export const updateIncidentStatus = async (id, status) =>
+  (await api.patch(`/incidents/${id}/status`, { status })).data;
