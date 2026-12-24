@@ -191,7 +191,10 @@ Local development base URL: `http://localhost:5000/api`.
 | PUT | `/devices/:id` | Update editable device details |
 | DELETE | `/devices/:id` | Delete a device |
 | POST | `/devices/:id/monitor` | Run one bounded ICMP check for a registered device |
-| GET | `/monitoring/:deviceId?limit=50` | Retrieve recent monitoring records (limit 1–100) |\n| GET | `/incidents` | List up to 100 incidents; optional `status` filter |\n| POST | `/incidents` | Create an incident linked to a registered device and latest monitoring evidence |\n| PATCH | `/incidents/:id/status` | Update status to Open, Investigating or Resolved |
+| GET | `/monitoring/:deviceId?limit=50` | Retrieve recent monitoring records (limit 1–100) |
+| GET | `/incidents` | List up to 100 incidents; optional `status` filter |
+| POST | `/incidents` | Create an incident linked to a registered device and latest monitoring evidence |
+| PATCH | `/incidents/:id/status` | Update status to Open, Investigating or Resolved |
 
 ### Register a lab device
 
@@ -259,7 +262,8 @@ GitHub Actions runs backend tests and a production-dependency audit, frontend li
 - [x] Per-device monitoring history
 - [x] Backend API regression tests
 - [x] CI coverage for backend, frontend and Python monitoring tests
-- [x] Incident lifecycle management\n- [x] Evidence-based rule diagnostic guidance
+- [x] Incident lifecycle management
+- [x] Evidence-based rule diagnostic guidance
 - [ ] Audit trail for administrative and monitoring events
 - [ ] Simulated network topology integration
 - [ ] AI-assisted incident analysis with evidence references
