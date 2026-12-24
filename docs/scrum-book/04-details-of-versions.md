@@ -27,7 +27,8 @@
 - Rule-based diagnostic guidance derived from the latest stored monitoring observation.
 - Incident dashboard component.
 - Incident API tests.
-- Validation must be completed before this version is accepted into the main branch.
+- GitHub Actions run #19 passed backend tests/production audit, frontend lint/build and Python monitoring tests.
+- Local end-to-end browser verification remains pending.
 
 ## Commit and review references
 
