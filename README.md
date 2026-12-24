@@ -2,107 +2,114 @@
 
 **An Agentic AI-Powered Intelligent Campus Network Operations and Management System**
 
-NetOps360 AI is an academic MCA main-project prototype for centralised campus network device inventory, monitoring, incident investigation and operational reporting. The initial implementation is designed for a **simulated and authorised lab network**.
+NetOps360 AI is an academic MCA main-project prototype for centralised campus network device inventory, monitoring, incident investigation and operational reporting. The current implementation is intended for a **simulated or explicitly authorised lab network**.
 
-> **Project status:** Active development · Prototype  
-> **Primary users:** Campus / university network administrators  
-> **Current focus:** Device inventory, basic reachability checks and API integration
+> **Status:** Active development · Academic prototype  
+> **Primary users:** Campus and university network administrators  
+> **Implemented foundation:** Device inventory, dashboard summaries, single-device ICMP reachability checks and monitoring history  
+> **Planned work:** Incident management, audit trail and AI-assisted investigation/reporting
 
 ## Contents
 
 - [Overview](#overview)
-- [Problem statement](#problem-statement)
-- [Objectives](#objectives)
-- [Planned capabilities](#planned-capabilities)
-- [Agent architecture](#agent-architecture)
+- [Current implementation](#current-implementation)
+- [Architecture](#architecture)
 - [Technology stack](#technology-stack)
 - [Repository structure](#repository-structure)
-- [Getting started](#getting-started)
-- [API overview](#api-overview)
-- [Development roadmap](#development-roadmap)
+- [Local setup](#local-setup)
+- [Environment configuration](#environment-configuration)
+- [API reference](#api-reference)
+- [Monitoring behaviour](#monitoring-behaviour)
+- [Roadmap](#roadmap)
 - [Safety and responsible use](#safety-and-responsible-use)
 - [Academic project note](#academic-project-note)
 
 ## Overview
 
-Campus networks contain routers, switches, servers, access points and security appliances. Keeping track of device information, availability and incidents across a network can become difficult when tasks are distributed across tools and manual processes.
+Campus networks contain routers, switches, servers, access points and security appliances. As the number of devices grows, administrators need a consistent way to maintain inventory, review availability, investigate incidents and prepare operational reports.
 
-NetOps360 AI aims to provide one web-based workspace for network inventory and operational visibility, with AI-assisted investigation and reporting planned as later development stages.
+NetOps360 AI aims to provide a central web workspace for these activities. The project is being developed incrementally: the current prototype focuses on device inventory and basic reachability evidence before introducing more advanced automation or AI orchestration.
 
-## Problem statement
+## Current implementation
 
-Manual network operations can make it difficult to maintain a consistent view of devices, recognise recurring problems and prepare incident summaries. Administrators need a structured way to manage device information, review monitoring evidence and obtain explainable troubleshooting assistance.
-
-## Objectives
-
-1. Build a centralised inventory of network devices and their IP information.
-2. Provide a dashboard for viewing network assets and their current recorded status.
-3. Collect monitoring observations from an authorised simulated environment.
-4. Support structured incident recording and evidence-based diagnosis.
-5. Explore coordinated AI agents for analysis and report generation.
-6. Maintain human oversight, auditability and safe operating boundaries.
-
-## Planned capabilities
-
-| Area | Planned capability |
+| Module | Current status |
 |---|---|
-| Device inventory | Add, view, update and remove device records |
-| Dashboard | Summaries and device inventory overview |
-| Monitoring | Availability and latency observations from lab devices |
-| Incident management | Record, classify and track network incidents |
-| AI-assisted diagnosis | Summarise evidence and suggest investigation steps |
-| Reporting | Generate incident summaries and operational reports |
-| Audit | Record important user and system actions |
+| Device inventory | Implemented: create, list, update and delete |
+| Dashboard | Implemented: inventory totals and status counts |
+| Search and filters | Implemented: name, IP, location, device type and status |
+| Reachability monitoring | Implemented: one bounded ICMP check for a registered target |
+| Monitoring history | Implemented: recent records per device |
+| Incident management | Planned |
+| Audit trail | Planned |
+| AI agent orchestration | Planned |
+| AI-generated reports | Planned |
 
-Features are planned, not all currently implemented. Refer to the roadmap and repository code for the actual implementation status.
+Implementation status should be changed only after the corresponding behaviour has been locally tested.
 
-## Agent architecture
+## Architecture
 
-The planned design uses a central orchestrator to coordinate specialised agents:
+```text
+React + Vite frontend
+        |
+        | HTTP / JSON
+        v
+Node.js + Express API
+        |
+        +------ MongoDB (device inventory and monitoring logs)
+        |
+        +------ Python ICMP monitor (one registered target per request)
 
-1. **Network Monitoring Agent** — gathers permitted device status and monitoring observations.
-2. **Network Diagnostic Agent** — runs approved, read-only diagnostic checks and organises evidence.
-3. **Incident Analysis Agent** — interprets collected evidence and drafts possible explanations.
-4. **Report Generation Agent** — prepares incident summaries and recommendations.
+Planned:
+Orchestrator
+  +-- Network Monitoring Agent
+  +-- Network Diagnostic Agent
+  +-- Incident Analysis Agent
+  +-- Report Generation Agent
+```
 
-The orchestrator manages task flow and context. AI-generated findings are advisory and must be reviewed by an administrator. Automated configuration changes are outside the initial prototype scope.
+The planned agents are coordinated by a central orchestrator. AI output is advisory and must reference the evidence used. Any future operation that could change network state must require explicit administrator approval.
 
 ## Technology stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React.js, Vite, JavaScript, Axios |
-| Backend | Node.js, Express.js |
+| Frontend | React, Vite, JavaScript, Axios |
+| Backend | Node.js, Express |
 | Database | MongoDB, Mongoose |
-| Monitoring / diagnostics | Python, ICMP and SNMP in an authorised lab |
+| Monitoring | Python, ICMP |
 | Agent orchestration | LangGraph (planned) |
 | Network simulation | Cisco Packet Tracer and/or GNS3 |
-| Version control | Git and GitHub |
-
-The final stack may be refined as implementation and hardware constraints are validated.
+| Version control and CI | Git, GitHub Actions |
 
 ## Repository structure
 
 ```text
 NetOps360-AI/
-├── frontend/       # React user interface
-├── backend/        # Express API and MongoDB models
-├── monitoring/     # Python ICMP reachability check
-├── ai-agents/      # Planned agent workflows
-├── docs/           # Scrum Book and project documentation
-└── README.md
+├── .github/workflows/  # CI workflow
+├── backend/
+│   ├── config/         # MongoDB connection
+│   ├── models/         # Device and monitoring log schemas
+│   ├── routes/         # REST API routes
+│   └── server.js
+├── frontend/
+│   └── src/
+│       ├── components/
+│       ├── services/
+│       ├── App.jsx
+│       └── App.css
+├── monitoring/         # Python ICMP check and unit tests
+└── docs/               # Architecture, security and Scrum Book
 ```
 
-Some planned directories may be added as their modules are implemented.
-
-## Getting started
+## Local setup
 
 ### Prerequisites
 
-- Node.js and npm
-- MongoDB Community Server running locally, or an authorised MongoDB instance
+- Node.js and npm (use a current supported LTS release)
+- Python 3
+- MongoDB Community Server, running locally, or an authorised MongoDB instance
 - Git
-- A code editor such as Visual Studio Code
+- Visual Studio Code or another code editor
 
 ### 1. Clone the repository
 
@@ -111,63 +118,78 @@ git clone https://github.com/vincentcibin-a11y/NetOps360-AI.git
 cd NetOps360-AI
 ```
 
-### 2. Configure the backend
+### 2. Configure and start the backend
 
 ```bash
 cd backend
-npm install
+npm ci
 ```
 
-Copy the backend example file to a local `.env` file in the `backend` directory:
+Create a local environment file from the template:
 
-```bash
-# Windows PowerShell
+**Windows PowerShell**
+```powershell
 Copy-Item .env.example .env
+```
 
-# macOS / Linux
+**macOS / Linux**
+```bash
 cp .env.example .env
 ```
 
-Open `backend/.env` and confirm the values for your local MongoDB installation. The variable name used by the backend is `MONGODB_URI`.
-
-Start the backend in development mode:
+Start MongoDB, then run:
 
 ```bash
 npm run dev
 ```
 
-The API is expected at `http://localhost:5000` when startup and database connection succeed.
+The API listens on `http://localhost:5000` by default. A successful startup also requires a reachable MongoDB instance.
 
-### 3. Configure the frontend
+### 3. Start the frontend
 
-Open a second terminal:
+Open a second terminal from the repository root:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite in your terminal.
+Open the local URL printed by Vite (normally `http://localhost:5173`).
 
-### Configuration note
+## Environment configuration
 
-Keep real credentials, tokens and private connection strings in local environment files. Never commit `.env` files. The exact commands and configuration may change as the project evolves; check each folder's package scripts and environment example before running.
+Backend `.env` variables:
 
-## API overview
+| Variable | Purpose | Default |
+|---|---|---|
+| `PORT` | Express server port | `5000` |
+| `MONGODB_URI` | MongoDB connection string | No implicit production default; set it in `.env` |
+| `CORS_ORIGIN` | Comma-separated allowed browser origins | `http://localhost:5173` |
 
-All endpoints use the base URL `http://localhost:5000/api` during local development.
+For a different local frontend origin, update `CORS_ORIGIN`. Do not use a wildcard in a deployed environment. Keep credentials and private connection strings in local `.env` files; commit only safe placeholders in `.env.example`.
+
+Optional frontend variable:
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `VITE_API_URL` | Backend API base URL | `http://localhost:5000/api` |
+
+## API reference
+
+Local development base URL: `http://localhost:5000/api`.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/devices` | List registered devices |
+| GET | `/devices` | List devices |
 | POST | `/devices` | Register a device |
 | GET | `/devices/:id` | Retrieve one device |
-| PUT | `/devices/:id` | Update device name, type, IPv4 address or location |
+| PUT | `/devices/:id` | Update editable device details |
 | DELETE | `/devices/:id` | Delete a device |
-| POST | `/devices/:id/monitor` | Run one bounded ICMP check against a registered device |
+| POST | `/devices/:id/monitor` | Run one bounded ICMP check for a registered device |
+| GET | `/monitoring/:deviceId?limit=50` | Retrieve recent monitoring records (limit 1–100) |
 
-### Register a test device
+### Register a lab device
 
 ```json
 {
@@ -178,44 +200,55 @@ All endpoints use the base URL `http://localhost:5000/api` during local developm
 }
 ```
 
-The normal create/update endpoints do not accept a status value. Status is maintained by monitoring results and begins as `Unknown`.
+Device status is read-only through normal create/update operations. It is updated from successful `Online` or `Offline` monitoring observations and otherwise remains unchanged.
 
-The monitor endpoint uses the device ID, retrieves its IP address from MongoDB, and invokes the fixed Python monitoring script with an argument list (not through a shell). Its response contains `ipAddress`, `status` (`Online`, `Offline` or `Unknown`) and `responseTime` when available. An ICMP timeout means no ping reply was received; it does not prove that the device is powered off.
+### Retrieve monitoring history
 
-Verify database connectivity and test all routes locally before a demonstration. Use only loopback, simulated devices or systems for which you have explicit permission.
+```http
+GET /api/monitoring/<deviceId>?limit=50
+```
 
-## Development roadmap
+The endpoint validates the device identifier, verifies that the device exists, bounds the requested result count (1–100), and returns newest records first. Each record includes the device reference, IP address, status, response time, error (when present) and timestamp.
 
-- [x] Repository and initial application folders
-- [x] Initial Scrum Book and Sprint 1 backlog
-- [ ] Verify MongoDB device persistence locally
-- [ ] Complete repeatable device management API tests
-- [x] Build and integrate the React device dashboard
-- [x] Add device editing, search and filtering
-- [x] Add a single-target ICMP reachability check for registered devices (local verification pending)
-- [ ] Add monitoring history and scheduled checks
-- [ ] Add incident management and audit trail
-- [ ] Prototype AI agent orchestration and explainable reports
-- [ ] Run functional, integration and safety tests
-- [ ] Prepare final documentation and demonstration
+## Monitoring behaviour and limitations
 
-Checklist items must be updated only when the corresponding work is completed and tested.
+The monitoring endpoint looks up the IP address from a device already stored in MongoDB and invokes the fixed Python script using an argument array rather than a shell command. The check has a bounded execution timeout.
+
+A result of `Online` means an ICMP response was received. `Offline` means no response was received within the configured check. This does **not** prove that a device is powered off: ICMP may be filtered or deprioritised. `Unknown` indicates an inconclusive check.
+
+The prototype does not perform network-wide discovery or configuration changes. Monitoring is a manual, single-target operation.
+
+## Roadmap
+
+- [x] Initial repository structure and documentation
+- [x] Device inventory API and React interface
+- [x] Device search and filters
+- [x] Single-target ICMP monitor
+- [x] Per-device monitoring history
+- [ ] Automated backend API/integration tests
+- [ ] Incident lifecycle management
+- [ ] Audit trail for administrative and monitoring events
+- [ ] Simulated network topology integration
+- [ ] AI-assisted incident analysis with evidence references
+- [ ] Human-reviewed operational report generation
+- [ ] End-to-end tests and demonstration readiness
 
 ## Safety and responsible use
 
-- Use only simulated devices, lab networks or systems for which explicit permission has been granted.
-- Begin with read-only monitoring and diagnostic operations.
-- Do not scan, probe or test third-party or institutional networks without authorisation.
-- Do not expose credentials, private IP inventories or sensitive logs in public commits.
-- Treat AI outputs as suggestions, not verified facts.
-- Require explicit administrator review before any future action that could affect network configuration or availability.
-- Keep meaningful logs of diagnostic activity and administrative changes.
+- Test only simulated devices, loopback addresses or systems for which explicit permission has been granted.
+- Never run scans or probes against institutional or third-party networks without written authorisation.
+- Begin with read-only diagnostics; avoid automated configuration changes.
+- Do not publish credentials, sensitive IP inventories, private network diagrams or real incident logs.
+- Treat AI output as a hypothesis, not verified operational truth.
+- Require explicit administrator review before any future action that could affect network availability or configuration.
+
+See [docs/SECURITY.md](docs/SECURITY.md) for the project testing boundary.
 
 ## Academic project note
 
-This repository supports an MCA academic main project. The implementation, testing, design decisions and final report must reflect the student's own verified work and understanding. AI tools may be used as development assistance, but generated code and explanations must be reviewed, tested and properly acknowledged in accordance with institutional guidelines.
+This repository supports an MCA academic main project. Design decisions, implementation, testing, Scrum records and the final report must reflect work the student understands and has verified. AI-assisted code must be reviewed, tested, explained and acknowledged in line with institutional guidelines.
 
 ---
 
 **Repository:** https://github.com/vincentcibin-a11y/NetOps360-AI  
-**Branch:** `main`
+**Default branch:** `main`
