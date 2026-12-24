@@ -74,13 +74,14 @@ The incident and diagnostic items are proposed sprint work, not completed featur
 
 ## Current verified baseline (24 December 2026)
 
-- Backend test suite: author-reported local result of 6 passed, 0 failed.
-- GitHub Actions run #9 for commit `d9c807dddea854c531943bdd3010bce2f906ca9f`: all three jobs passed (backend tests/production audit, frontend lint/build, Python monitoring tests).
+- Backend baseline test suite: author-reported local result of 6 passed, 0 failed.
+- GitHub Actions run #19 for incident feature commit `5f73e94172bdcdb86e7945c6aa056e6677d18f17`: backend tests/production audit, frontend ESLint/build and Python monitoring tests all passed.
+- Incident feature has automated CI coverage; local end-to-end browser verification remains pending.
 - Pull request #2 remains a draft and is not merged.
 - The author-reported full local npm audit had five findings in development/test dependency paths; production-only audit passed in CI.
 - Local end-to-end demo and browser screenshots are still required.
 
-CI run: https://github.com/vincentcibin-a11y/NetOps360-AI/actions/runs/51516157989  
+CI run: https://github.com/vincentcibin-a11y/NetOps360-AI/actions/runs/51573469185  
 Pull request: https://github.com/vincentcibin-a11y/NetOps360-AI/pull/2
 
 ## Review outcome record
