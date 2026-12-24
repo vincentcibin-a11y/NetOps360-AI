@@ -101,8 +101,9 @@ NetOps360-AI/
 │       ├── services/
 │       ├── App.jsx
 │       └── App.css
-├── monitoring/         # Python ICMP check and unit tests
-└── docs/               # Architecture, security and Scrum Book
+├── monitoring/         # Python ICMP check, unit tests and setup guide
+│   └── README.md
+└── docs/               # Architecture, security, Scrum Book and review evidence
 ```
 
 ## Local setup
@@ -250,6 +251,8 @@ npm run build
 cd monitoring
 python -m unittest -v
 ```
+
+On Windows, use `py -m unittest -v` if the Python launcher is installed. See [monitoring/README.md](monitoring/README.md) for Windows setup, manual checks and status interpretation.
 
 GitHub Actions runs backend tests and a production-dependency audit, frontend lint/build, and Python unit tests for pushes to `main` and pull requests targeting `main`. A passing workflow is evidence for these checks only; it is not a substitute for manual end-to-end testing.
 
