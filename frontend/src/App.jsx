@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import DeviceForm from "./components/DeviceForm";
 import DeviceList from "./components/DeviceList";
 import MonitoringHistory from "./components/MonitoringHistory";
+import IncidentCenter from "./components/IncidentCenter";
 import { createDevice, deleteDevice, getDevices, getMonitoringHistory, monitorDevice, updateDevice } from "./services/api";
 import "./App.css";
 
@@ -158,6 +159,7 @@ function App() {
             }}
           />
         )}
+        <IncidentCenter devices={devices} />
       </section>
     </main>
   );
