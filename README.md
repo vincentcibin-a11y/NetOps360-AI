@@ -43,7 +43,8 @@ NetOps360 AI aims to provide a central web workspace for these activities. The p
 | Backend API tests | Implemented: device/monitoring and incident API regression coverage |
 | Incident management | Implemented: create, list, severity and Open/Investigating/Resolved lifecycle |
 | Audit trail | Planned |
-| Evidence-based diagnostics | Implemented: deterministic rule-based guidance from latest monitoring evidence (not an LLM agent) |\n| AI agent orchestration | Planned |
+| Evidence-based diagnostics | Implemented: deterministic rule-based guidance from latest monitoring evidence (not an LLM agent) |
+| AI agent orchestration | Planned |
 | AI-generated reports | Planned |
 
 Implementation status should be changed only after the corresponding behaviour has been locally tested.
